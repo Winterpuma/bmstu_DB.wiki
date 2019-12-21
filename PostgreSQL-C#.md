@@ -6,4 +6,20 @@
 
 Дальше можно копировать примеры из документации microsoft:
 ### [Хорошие примеры Microsoft](https://docs.microsoft.com/ru-ru/azure/postgresql/connect-csharp)  
+### [Примеры Sqlines](http://www.sqlines.com/postgresql/npgsql_cs_result_sets)  
+### [Npgsql Basic Usage](http://www.npgsql.org/doc/basic-usage.html#stored-functions-and-procedures)
 
+## Подводные камни:   
+Для **хранимой функции** (созданной через CREATE FUNCTION, а не CREATE PROCEDURE) можно использовать CommandType.StoredProcedure, но это не даст преимущества перед вызовом вручную(SELECT * FROM function_name).
+
+Для **хранимой процедуры**(CREATE PROCEDURE) же, не нужно использовать CommandType.StoredProcedure, а просто вызвать CALL procedure_name.
+
+```sql
+// For functions
+using (var cmd = new NpgsqlCommand("SELECT my_func(1, 2)", conn))
+using (var reader = cmd.ExecuteReader()) { ... }
+
+// For procedures
+using (var cmd = new NpgsqlCommand("CALL my_proc(1, 2)", conn))
+using (var reader = cmd.ExecuteReader()) { ... }
+```
